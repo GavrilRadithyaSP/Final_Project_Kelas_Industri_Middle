@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1095104677391",
+    "project_id": "finalprojectki",
+    "storage_bucket": "finalprojectki.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1095104677391:android:d4f5b654461ac50783857a",
+        "android_client_info": {
+          "package_name": "com.gavril.finalproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgH7aF24p_gvVTCcjyG7kOhuJvZh6m9ZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
