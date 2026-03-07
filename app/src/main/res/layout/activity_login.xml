@@ -74,13 +74,13 @@
             android:textSize="@dimen/_12ssp" />
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_login_biometric"
+            android:id="@+id/btn_no_acc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
             android:layout_marginTop="@dimen/_12sdp"
             android:background="@drawable/bg_btn_gray_purple"
-            android:text="Biometric Login"
+            android:text="You Don't Have Account?"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="@dimen/_12ssp" />

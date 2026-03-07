@@ -77,6 +77,13 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:listitem="@layout/item_tour"/>
 
+            <ProgressBar
+                android:id="@+id/progress_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"/>
+
         </FrameLayout>
         <LinearLayout
             android:layout_width="wrap_content"
@@ -89,7 +96,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_16sdp"
-                android:src="@drawable/icon_settings" />
+                android:src="@drawable/icon_account_circle" />
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/ftb_sort"

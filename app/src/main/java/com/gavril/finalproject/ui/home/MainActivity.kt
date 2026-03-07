@@ -14,6 +14,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.crocodic.core.base.activity.CoreActivity
 import com.crocodic.core.base.adapter.PaginationAdapter
 import com.crocodic.core.base.adapter.PaginationLoadState
+import com.crocodic.core.base.adapter.ReactiveListAdapter
 import com.crocodic.core.data.CoreSession
 import com.crocodic.core.extension.openActivity
 import com.crocodic.core.extension.toJson
@@ -34,8 +35,8 @@ class MainActivity : CoreActivity<ActivityMainBinding, MainViewModel>(R.layout.a
     @Inject
     lateinit var gson: Gson
     var inputKeyword = ""
-    private val pagingAdapterCore by lazy {
-        PaginationAdapter<ItemTourBinding, DataDestination>(R.layout.item_tour).initItem { position, data ->
+    private val adapterCore by lazy {
+        ReactiveListAdapter<ItemTourBinding, DataDestination>(R.layout.item_tour).initItem { position, data ->
             openActivity <DetailDestinationActivity> {
                 val dataProduct = data.toJson(gson)
                 putExtra(DetailDestinationActivity.DATA, dataProduct)
@@ -54,28 +55,28 @@ class MainActivity : CoreActivity<ActivityMainBinding, MainViewModel>(R.layout.a
             insets
         }
         binding.activity = this
-        with(pagingAdapterCore){
-            binding.rvShowData.adapter = withLoadStateFooter(PaginationLoadState.default)
-        }
+        binding.rvShowData.adapter = adapterCore
         binding.ftbSetting.setOnClickListener(this)
         binding.etSearch.editText?.doOnTextChanged { text, start, before, count ->
-            val keyword = text.toString().trim()
-            viewModel.getDestination(keyword)
+            val query = text.toString().trim()
+            viewModel.setSearchQuery(query)
         }
         observe()
-        lifecycleScope.launch {
-            viewModel.queries.emit(Triple("", "", ""))
-        }
-    }
-    override fun onStart(){
-        super.onStart()
-        session.setValue("page", 0)
+        viewModel.loadDestination()
     }
     private fun observe(){
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED){
                 launch {
-                    viewModel.getPagingDestinations().collectLatest { data -> pagingAdapterCore.submitData(data) }
+                    viewModel.destinationList.collect { data ->
+                        adapterCore.submitList(data)
+                    }
+                }
+                launch {
+                    viewModel.loading.collect { isLoading ->
+                        binding.progressBar.visibility =
+                            if (isLoading) View.VISIBLE else View.GONE
+                    }
                 }
             }
         }

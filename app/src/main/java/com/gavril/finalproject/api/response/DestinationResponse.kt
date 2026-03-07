@@ -5,6 +5,10 @@ import com.gavril.finalproject.model.DataDestination
 import com.google.gson.annotations.SerializedName
 
 data class DestinationResponse (
+    @SerializedName("data")
+    val data: DataWisata
+): ModelResponse()
+data class DataWisata (
     @SerializedName("wisataList")
     val destination: List<DataDestination>
-): ModelResponse()
+)

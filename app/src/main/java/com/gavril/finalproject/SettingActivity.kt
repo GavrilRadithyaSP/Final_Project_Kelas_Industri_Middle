@@ -14,6 +14,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.crocodic.core.base.activity.CoreActivity
 import com.crocodic.core.data.CoreSession
 import com.crocodic.core.extension.openActivity
@@ -21,6 +22,7 @@ import com.gavril.finalproject.databinding.ActivitySettingBinding
 import com.gavril.finalproject.ui.login.AuthViewModel
 import com.gavril.finalproject.ui.login.LoginActivity
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -40,6 +42,27 @@ class SettingActivity : CoreActivity<ActivitySettingBinding, AuthViewModel>(R.la
         binding.swBiometric.setOnCheckedChangeListener { compoundButton, b -> session.setValue (BIOMETRIC_STATUS, b)}
         checkBiometricCapability()
         binding.btnLogout.setOnClickListener(this)
+        observe()
+        viewModel.loadProfile()
+    }
+    private fun observe() {
+
+        lifecycleScope.launch {
+
+            viewModel.profile.collect {
+
+                it?.let { data ->
+
+                    binding.tvNama.text = data.nama_lengkap
+                    binding.tvEmail.text = data.email
+                    binding.tvHp.text = data.nomor_hp
+
+                }
+
+            }
+
+        }
+
     }
     override fun onClick(v: View?){
         when(v){
@@ -57,7 +80,6 @@ class SettingActivity : CoreActivity<ActivitySettingBinding, AuthViewModel>(R.la
         session.setValue(LoginActivity.PASS, pass)*/
 
         session.setValue(LoginActivity.ID, 0)
-        session.setValue(LoginActivity.EMAIL, "")
         session.setValue(LoginActivity.NAMA_LENGKAP, "")
         session.setValue(LoginActivity.NOMOR_HP, "")
         session.setValue(CoreSession.PREF_UID, "")

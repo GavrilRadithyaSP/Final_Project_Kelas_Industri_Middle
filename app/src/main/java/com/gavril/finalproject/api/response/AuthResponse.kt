@@ -12,6 +12,16 @@ data class AuthData(
     val user: User?
 )
 
+data class RegisterResponse (
+    val message: String,
+    val data: RegisterData
+)
+
+data class RegisterData(
+    val token: String,
+    val user: User
+)
+
 data class User(
     val id: Int,
     val nama_lengkap: String,
